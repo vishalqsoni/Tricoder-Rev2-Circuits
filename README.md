@@ -24,6 +24,10 @@
 
 ## Board Overview
 
+![Block diagram of the three boards](docs/block-diagram.png)
+
+The cable pinout, connectors and I2C addresses are in [docs](docs/README.md).
+
 The hardware is split across three dedicated PCBs to keep the design modular and assembly manageable within the compact Tricorder enclosure.
 
 | Board | Role | Files Available |
