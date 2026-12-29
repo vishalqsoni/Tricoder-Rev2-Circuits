@@ -32,8 +32,8 @@ The hardware is split across three dedicated PCBs to keep the design modular and
 
 | Board | Role | Files Available |
 |---|---|---|
-| Tricorder Main | Central controller — ESP32S3, display, audio, touch input | Schematic + Layout |
-| Tricorder Sensor | Environmental sensing, power monitoring, LED array 1 | Layout only |
+| Tricorder Main | Display, audio, touch input, power switch | Schematic + Layout |
+| Tricorder Sensor | Central controller — ESP32S3, environmental sensing, power monitoring, LED array 1 | Layout only |
 | Tricorder LED Array 2 | Secondary WS2812B LED array | Schematic + Layout |
 
 All boards are KiCad projects and communicate over a shared **I²C bus** via a **20-pin 1mm pitch FFC cable**.
@@ -42,7 +42,7 @@ All boards are KiCad projects and communicate over a shared **I²C bus** via a *
 
 ## Tricorder Main
 
-The Main PCB is the central control unit built around the **Seeed Studio XIAO ESP32S3**. It sits directly below the TFT display and coordinates all subsystems.
+The Main PCB sits directly below the TFT display. It connects the display, sound module, touch pads and battery to the **Seeed Studio XIAO ESP32S3**, which is on the Tricorder Sensor board.
 
 **Files:** Schematic + Layout
 
@@ -60,7 +60,6 @@ The Main PCB is the central control unit built around the **Seeed Studio XIAO ES
 
 | IC / Module | Function |
 |---|---|
-| Seeed Studio XIAO ESP32S3 | Main microcontroller |
 | MCP23008 | I²C GPIO expander for touch input routing |
 | JQ6500 | UART audio playback module |
 | TTP223 ×6 | Capacitive touch sensors |
@@ -70,7 +69,7 @@ The Main PCB is the central control unit built around the **Seeed Studio XIAO ES
 
 ## Tricorder Sensor
 
-The Sensor Panel contains all environmental sensing and power monitoring components, along with LED Array 1. It connects to the Main PCB entirely over the FFC cable.
+The Sensor Panel holds the **Seeed Studio XIAO ESP32S3**, which controls all subsystems. It also contains all environmental sensing and power monitoring components, along with LED Array 1. It connects to the Main PCB entirely over the FFC cable.
 
 **Files:** Layout only
 
@@ -87,6 +86,7 @@ The Sensor Panel contains all environmental sensing and power monitoring compone
 
 | IC / Module | Function |
 |---|---|
+| Seeed Studio XIAO ESP32S3 | Main microcontroller |
 | DFRobot BME280 | Temperature, pressure, and altitude sensing |
 | INA219 | Voltage, current, and power monitoring |
 | WS2812B (2020) | Addressable RGB LEDs — array 1 |
@@ -132,27 +132,34 @@ Using FFC keeps internal wiring clean, reduces assembly complexity, and allows e
 ## Repository Structure
 
 ```
-tricorder-rev2-circuits/
+Tricoder-Rev2-Circuits/
 │
-├── tricorder-main/
-│   ├── tricorder-main.kicad_pro
-│   ├── tricorder-main.kicad_sch
-│   ├── tricorder-main.kicad_pcb
-│   └── gerbers/
+├── Tricoder main/                  Tricorder Main
+│   ├── Tricoder main.kicad_pro
+│   ├── Tricoder main.kicad_sch
+│   ├── Tricoder main.kicad_pcb
+│   ├── 3pin Testpoint .pretty/     footprints
+│   ├── JG6500.pretty/              footprints
+│   └── Main_Circuit.zip            Gerber files
 │
-├── tricorder-sensor/
-│   ├── tricorder-sensor.kicad_pro
-│   ├── tricorder-sensor.kicad_pcb
-│   └── gerbers/
+├── tricoder_sensor/                Tricorder Sensor
+│   ├── tricoder_sensor.kicad_pro
+│   ├── tricoder_sensor.kicad_sch
+│   ├── tricoder_sensor.kicad_pcb
+│   └── Sensor_circuit.zip          Gerber files
 │
-├── tricorder-led-array-2/
-│   ├── tricorder-led-array-2.kicad_pro
-│   ├── tricorder-led-array-2.kicad_sch
-│   ├── tricorder-led-array-2.kicad_pcb
-│   └── gerbers/
+├── Tricoder/                       Tricorder LED Array 2
+│   ├── Tricoder.kicad_pro
+│   ├── Tricoder.kicad_sch
+│   ├── Tricoder.kicad_pcb
+│   └── Led_circuit.zip             Gerber files
 │
-└── docs/
-    └── block-diagram.png
+├── docs/
+│   ├── README.md                   cable pinout, connectors, I2C addresses
+│   └── block-diagram.png
+│
+├── LICENSE
+└── README.md
 ```
 
 ---
