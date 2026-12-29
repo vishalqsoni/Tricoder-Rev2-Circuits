@@ -177,7 +177,6 @@ Tricoder-Rev2-Circuits/
 | Repository | Contents |
 |---|---|
 | [Tricorder Rev2 — Firmware](https://github.com/vishalqsoni/Tricoder-Rev2/tree/main) | Arduino firmware, UI, sensors, animations |
-| [Tricorder Rev2 — 3D Models](#) | Enclosure and mechanical files |
 
 ---
 
